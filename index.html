@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMS - Haris Mobile Stock</title>
+    
+    <!-- ===== PWA LINKS ===== -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="https://img.icons8.com/fluency/192/phone.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0a3d62">
+    
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-phone-alt"></i>
+            <h2>HMS</h2>
+            <span>Haris Mobile Stock</span>
+        </div>
+        <ul class="nav-links">
+            <li class="active" onclick="showSection('dashboard')">
+                <i class="fas fa-chart-pie"></i> Dashboard
+            </li>
+            <li onclick="showSection('add')">
+                <i class="fas fa-plus-circle"></i> Add Item
+            </li>
+            <li onclick="showSection('categories')">
+                <i class="fas fa-tags"></i> Categories
+            </li>
+            <li onclick="showSection('stock')">
+                <i class="fas fa-boxes"></i> Stock
+            </li>
+            <li onclick="showSection('sales')">
+                <i class="fas fa-hand-holding-usd"></i> Sales
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <span>v1.0</span>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content">
+
+        <!-- ===== TOP HEADER ===== -->
+        <div class="top-header">
+            <h1><i class="fas fa-store"></i> HMS - Haris Mobile Stock</h1>
+            <div class="user-info" style="display:flex; align-items:center; gap:15px;">
+                <span>👋 Welcome, Admin</span>
+                <button onclick="toggleDarkMode()" id="darkModeToggle" style="background:none; border:none; font-size:24px; cursor:pointer; width:auto; padding:0; margin:0;">
+                    🌙
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== DASHBOARD ===== -->
+        <div id="dashboard" class="section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-boxes"></i>
+                    <div>
+                        <h3 id="totalItems">0</h3>
+                        <p>Total Items</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-rupee-sign"></i>
+                    <div>
+                        <h3 id="totalValue">0</h3>
+                        <p>Total Value (PKR)</p>
+                    </div>
+                </div>
+                <div class="stat-card warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <h3 id="lowStockCount">0</h3>
+                        <p>Low Stock Items</p>
+                    </div>
+                </div>
+                <div class="stat-card success">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h3 id="categoryCount">0</h3>
+                        <p>Categories</p>
+                    </div>
+                </div>
+                <div class="stat-card" style="border-left: 4px solid #8e44ad;">
+                    <i class="fas fa-coins" style="color:#8e44ad; background:#f4e8f8;"></i>
+                    <div>
+                        <h3 id="totalProfit">0</h3>
+                        <p>Total Profit/Loss (PKR)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-placeholder">
+                <i class="fas fa-chart-bar"></i>
+                <p>Stock Summary — Add items to see data</p>
+            </div>
+        </div>
+
+        <!-- ===== ADD ITEM ===== -->
+        <div id="add" class="section">
+            <div class="form-card">
+                <h2><i class="fas fa-plus-circle"></i> Naya item shamil karein</h2>
+                <div class="form-group">
+                    <label>Item ka naam</label>
+                    <input type="text" id="productName" placeholder="Maslan iPhone 15">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="productCategory" style="width:100%; padding:12px; border-radius:10px; border:1.5px solid #ddd; font-size:15px; background:white;">
+                        <option value="">-- Category choose karein --</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Kharid ki qeemat (rupaye)</label>
+                        <input type="number" id="productPurchasePrice" placeholder="Jitny mein liya">
+                    </div>
+                    <div class="form-group">
+                        <label>Bechnay ki qeemat (rupaye)</label>
+                        <input type="number" id="productSalePrice" placeholder="Jitny mein bechein">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Miqdaar (adad)</label>
+                    <input type="number" id="productQuantity" placeholder="10">
+                </div>
+                <div class="form-group">
+                    <label>Product Image</label>
+                    <input type="file" id="productImage" accept="image/*" capture="environment" style="padding:8px;">
+                    <small style="color:#888;">Mobile se camera ya gallery se photo select karein</small>
+                </div>
+                <div id="imagePreview" style="margin-top:10px; display:none;">
+                    <img id="previewImg" src="#" alt="Preview" style="max-width:150px; max-height:150px; border-radius:10px; border:2px solid #0a6b4f;">
+                </div>
+                <button onclick="addProduct()" class="btn-primary">
+                    <i class="fas fa-save"></i> Shamil karein
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== CATEGORIES ===== -->
+        <div id="categories" class="section">
+            <div class="form-card" style="max-width: 500px;">
+                <h2><i class="fas fa-tags"></i> Categories Manage karein</h2>
+                <div class="form-group">
+                    <label>Nayi category ka naam</label>
+                    <input type="text" id="newCategory" placeholder="Maslan: Headphones, Cables">
+                </div>
+                <button onclick="addCategory()" class="btn-primary">
+                    <i class="fas fa-plus"></i> Category shamil karein
+                </button>
+                <div style="margin-top: 20px;">
+                    <h3 style="color:#0a3d62;">Mojooda categories:</h3>
+                    <ul id="categoryList" class="product-list" style="margin-top:10px;">
+                        <!-- Categories yahan aayenge -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== STOCK ===== -->
+        <div id="stock" class="section">
+            <div class="stock-header">
+                <h2><i class="fas fa-boxes"></i> Mojooda stock</h2>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" onkeyup="searchProduct()" placeholder="Yahan talash karein...">
+                    </div>
+                    <button onclick="generateStockReport()" class="btn-primary" style="width:auto; padding:10px 20px; background:#8e44ad; margin:0;">
+                        <i class="fas fa-file-pdf"></i> 📄 Stock Report
+                    </button>
+                    <button onclick="window.print()" class="btn-primary" style="width:auto; padding:10px 20px; background:#2980b9; margin:0;">
+                        <i class="fas fa-print"></i> 🖨️ Print
+                    </button>
+                </div>
+            </div>
+            <ul id="productList" class="product-list">
+                <!-- Products yahan aayenge -->
+            </ul>
+        </div>
+
+        <!-- ===== SALES ===== -->
+        <div id="sales" class="section">
+            <div class="stock-header">
+                <h2><i class="fas fa-hand-holding-usd"></i> Sales History</h2>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="salesSearch" onkeyup="searchSales()" placeholder="Sales mein talash karein...">
+                    </div>
+                    <button onclick="generateSalesReport()" class="btn-primary" style="width:auto; padding:10px 20px; background:#e67e22; margin:0;">
+                        <i class="fas fa-file-pdf"></i> 📄 Sales Report
+                    </button>
+                    <button onclick="window.print()" class="btn-primary" style="width:auto; padding:10px 20px; background:#2980b9; margin:0;">
+                        <i class="fas fa-print"></i> 🖨️ Print
+                    </button>
+                </div>
+            </div>
+            <div id="salesSummary" style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:20px;">
+                <div class="stat-card" style="flex:1; min-width:150px;">
+                    <i class="fas fa-shopping-cart"></i>
+                    <div>
+                        <h3 id="totalSalesCount">0</h3>
+                        <p>Total Sales</p>
+                    </div>
+                </div>
+                <div class="stat-card" style="flex:1; min-width:150px;">
+                    <i class="fas fa-rupee-sign"></i>
+                    <div>
+                        <h3 id="totalSalesRevenue">0</h3>
+                        <p>Total Revenue (PKR)</p>
+                    </div>
+                </div>
+                <div class="stat-card success" style="flex:1; min-width:150px;">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <h3 id="totalCustomers">0</h3>
+                        <p>Total Customers</p>
+                    </div>
+                </div>
+                <div class="stat-card" style="flex:1; min-width:150px; border-left: 4px solid #8e44ad;">
+                    <i class="fas fa-coins" style="color:#8e44ad; background:#f4e8f8;"></i>
+                    <div>
+                        <h3 id="totalSalesProfit">0</h3>
+                        <p>Total Profit (PKR)</p>
+                    </div>
+                </div>
+            </div>
+            <ul id="salesList" class="product-list">
+                <!-- Sales yahan aayenge -->
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- ===== EDIT POPUP ===== -->
+    <div id="editPopup" class="popup-overlay">
+        <div class="popup-card">
+            <h2>✏️ Item Edit karein</h2>
+            <div class="form-group">
+                <label>Nayi miqdaar (adad)</label>
+                <input type="number" id="editQuantity" placeholder="Nayi miqdaar daalein">
+            </div>
+            <div class="form-group">
+                <label>Nayi kharid qeemat</label>
+                <input type="number" id="editPurchasePrice" placeholder="Nayi kharid qeemat">
+            </div>
+            <div class="form-group">
+                <label>Nayi bechnay ki qeemat</label>
+                <input type="number" id="editSalePrice" placeholder="Nayi sale qeemat">
+            </div>
+            <div class="form-group">
+                <label>Current Image</label>
+                <img id="editImagePreview" src="#" alt="Product Image" style="max-width:100px; max-height:100px; border-radius:8px; display:none; margin-bottom:10px;">
+                <input type="file" id="editProductImage" accept="image/*" style="padding:8px;">
+            </div>
+            <div style="display:flex; gap:10px;">
+                <button onclick="saveEdit()" class="btn-primary" style="flex:1;">✅ Save</button>
+                <button onclick="closeEditPopup()" class="btn-secondary" style="flex:1;">❌ Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SELL POPUP ===== -->
+    <div id="sellPopup" class="popup-overlay">
+        <div class="popup-card">
+            <h2>💰 Item Bechein</h2>
+            <div class="form-group">
+                <label>Customer ka naam</label>
+                <input type="text" id="customerName" placeholder="Maslan: Ali Ahmed">
+            </div>
+            <div class="form-group">
+                <label>Miqdaar (adad)</label>
+                <input type="number" id="sellQuantity" placeholder="Kitne adad bechein?">
+            </div>
+            <div class="form-group">
+                <label>Sale price (per item)</label>
+                <input type="number" id="sellPrice" placeholder="Bechnay ki qeemat">
+            </div>
+            <div style="display:flex; gap:10px;">
+                <button onclick="confirmSell()" class="btn-primary" style="flex:1; background:#27ae60;">✅ Confirm Sell</button>
+                <button onclick="closeSellPopup()" class="btn-secondary" style="flex:1;">❌ Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== REGISTER SERVICE WORKER ===== -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(() => console.log('✅ Service Worker registered'))
+                .catch(err => console.log('❌ Service Worker registration failed:', err));
+        }
+    </script>
+    
+    <script src="app.js"></script>
+</body>
+</html>
